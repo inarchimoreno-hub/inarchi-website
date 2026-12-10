@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inarchi-website-git-main-wilson-609c.vercel.app/sitemap.xml
