@@ -1166,9 +1166,9 @@ document.getElementById('langEn').addEventListener('click',function(){ setLang('
     var p=video.play && video.play();
     if(p && p.catch){ p.catch(function(){ /* autoplay blocked — fallback timer will dismiss */ }); }
   }
-  /* Fallback: video is 7.5s — dismiss shortly after it should end, even if 'ended' never fires */
-  setTimeout(finish,8300);
-  setTimeout(function(){ if(intro.parentNode) intro.remove(); document.body.classList.remove('intro-lock'); },10000);
+  /* Fallback: video is 10s — dismiss shortly after it should end, even if 'ended' never fires */
+  setTimeout(finish,10600);
+  setTimeout(function(){ if(intro.parentNode) intro.remove(); document.body.classList.remove('intro-lock'); },12500);
 })();
 </script>
 
