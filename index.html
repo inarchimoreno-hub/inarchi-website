@@ -245,24 +245,24 @@ dialog::backdrop{background:rgba(5,8,12,.66)}
 .intro-layer{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 /* Each layer holds ONLY its own element's pixels (assets/logo-el-*.webp), so the wipes can sweep the full canvas without ever leaking a later element early. */
 /* 1 — glass towers: gentle scale + fade, drawn top-down */
-.il-towers{transform-origin:22% 20%;animation:ilTowers .7s cubic-bezier(.22,1,.36,1) .1s both}
+.il-towers{transform-origin:22% 20%;animation:ilTowers 1.4s cubic-bezier(.22,1,.36,1) .2s both}
 @keyframes ilTowers{0%{opacity:0;transform:scale(.93) translateY(10px);clip-path:inset(0 0 100% 0)}18%{opacity:1}100%{opacity:1;transform:scale(1) translateY(0);clip-path:inset(0 0 52% 0)}}
 /* 2–4 — swooshes: wiped in as pale pencil strokes, then filled with color (green, blue, orange) */
-.il-green{animation:ilGreenWipe .5s ease-out .45s both,ilFill .45s ease .8s both}
+.il-green{animation:ilGreenWipe .95s ease-out 1.3s both,ilFill .85s ease 2.15s both}
 @keyframes ilGreenWipe{0%{opacity:0;clip-path:inset(0 100% 0 0)}12%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
-.il-blue{animation:ilBlueWipe .5s ease-out .8s both,ilFill .45s ease 1.15s both}
+.il-blue{animation:ilBlueWipe .95s ease-out 2.15s both,ilFill .85s ease 3s both}
 @keyframes ilBlueWipe{0%{opacity:0;clip-path:inset(0 100% 0 0)}12%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
-.il-orange{animation:ilOrangeWipe .5s ease-out 1.15s both,ilFill .45s ease 1.5s both}
+.il-orange{animation:ilOrangeWipe .95s ease-out 3s both,ilFill .85s ease 3.85s both}
 @keyframes ilOrangeWipe{0%{opacity:0;clip-path:inset(0 100% 0 0)}12%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
 @keyframes ilFill{from{filter:grayscale(.65) brightness(1.3) contrast(.8)}to{filter:grayscale(0) brightness(1) contrast(1)}}
 /* 5 — wordmark: letters appear one by one as pale outlines, then fill solid */
-.il-word{animation:ilWordWipe .6s steps(7,end) 1.5s both,ilWordFill .45s ease 1.9s both}
+.il-word{animation:ilWordWipe 1.3s steps(7,end) 3.85s both,ilWordFill .85s ease 4.9s both}
 @keyframes ilWordWipe{0%{opacity:0;clip-path:inset(0 100% 0 0)}8%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
 @keyframes ilWordFill{from{filter:grayscale(1) brightness(1.55) contrast(.65)}to{filter:grayscale(0) brightness(1) contrast(1)}}
 /* 6 — tagline fades in last */
-.il-tag{animation:ilTag .4s ease 2.05s both}
+.il-tag{animation:ilTag .7s ease 5.5s both}
 @keyframes ilTag{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.intro-skip{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 22px);text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;color:#8f9296;animation:ilSkip 1s ease .9s both}
+.intro-skip{position:absolute;left:0;right:0;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 22px);text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;color:#8f9296;animation:ilSkip 1s ease 1.6s both}
 @keyframes ilSkip{from{opacity:0}to{opacity:.95}}
 .intro.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s linear .5s}
 body.intro-lock{overflow:hidden}
@@ -1052,8 +1052,8 @@ document.getElementById('langEn').addEventListener('click',function(){ setLang('
     setTimeout(function(){ if(intro.parentNode) intro.remove(); },600);
   }
   intro.addEventListener('click',finish);
-  setTimeout(finish,2500);
-  setTimeout(function(){ if(intro.parentNode) intro.remove(); document.body.classList.remove('intro-lock'); },4800);
+  setTimeout(finish,7000);
+  setTimeout(function(){ if(intro.parentNode) intro.remove(); document.body.classList.remove('intro-lock'); },9500);
 })();
 </script>
 
