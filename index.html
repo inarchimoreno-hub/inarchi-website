@@ -983,9 +983,10 @@ function creditText(id){
   if(id==='ivv'||id==='mansion'){
     return LANG==='en' ? "Wilson Moreno Feliz's own project · INARCHI." : "Proyecto propio de Wilson Moreno Feliz · INARCHI.";
   }
-  var t = LANG==='en' ? "Developed by Wilson Moreno Feliz during his time at architecture firms." : "Desarrollado por Wilson Moreno Feliz durante su etapa en oficinas de arquitectura.";
-  if(id==='collins') t += LANG==='en' ? " Project firm: Kobi Karp." : " Firma del proyecto: Kobi Karp.";
-  return t;
+  if(id==='daytona'||id==='hallandale'||id==='collins'||id==='dahlia'||id==='okujo'){
+    return LANG==='en' ? "Project designed and developed by Wilson Moreno Feliz during his employment at Kobi Karp." : "Proyecto diseñado y desarrollado por Wilson Moreno Feliz durante su empleo en Kobi Karp.";
+  }
+  return LANG==='en' ? "Designed and developed by Wilson Moreno Feliz during his employment at architecture firms." : "Diseñado y desarrollado por Wilson Moreno Feliz durante su empleo en oficinas de arquitectura.";
 }
 var grid=document.getElementById('projectGrid');
 var currentFilter='all';
